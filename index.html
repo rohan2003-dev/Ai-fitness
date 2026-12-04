@@ -697,6 +697,165 @@
           </div>
         </div>
       </div>
+
+      <!-- Registration Form (Revealed after user clicks Check BMI) -->
+      <div id="bmi-register-card"
+        class="mt-8 hidden rounded-3xl glass-card border border-cyanGlow/30 p-6 sm:p-8 lg:p-10 shadow-2xl">
+        <div class="flex flex-col gap-4 border-b border-white/10 pb-6 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <span id="reg-step-badge"
+              class="inline-flex items-center gap-2 rounded-full bg-cyanGlow/15 border border-cyanGlow/30 px-3 py-1 text-[11px] font-bold text-cyanGlow">
+              Step 2 • Quick Registration
+            </span>
+            <h3 id="reg-step-title" class="mt-2.5 font-display text-2xl font-extrabold text-white">
+              Register for Your Personalized AI Plan
+            </h3>
+            <p id="reg-step-subtitle" class="mt-1 text-xs text-slate-300">
+              Lock in your BMI baseline to receive your tailored workout, macro targets, or competition entry.
+            </p>
+          </div>
+          <div id="reg-bmi-badge"
+            class="shrink-0 rounded-2xl border border-cyanGlow/30 bg-[#0B0F14]/90 px-4 py-3 text-left sm:text-right">
+            <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Your Checked Baseline</p>
+            <p id="reg-bmi-summary" class="mt-0.5 font-display text-sm font-extrabold text-cyanGlow">
+              BMI 22.5 • Normal Weight
+            </p>
+          </div>
+        </div>
+
+        <form id="bmi-register-form" onsubmit="handleBMIRegisterReview(event)" class="mt-6 space-y-5">
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div>
+              <label for="reg-name" class="block text-xs font-semibold text-slate-300 mb-1.5">Full Name</label>
+              <input type="text" id="reg-name" required placeholder="e.g. Aarav Sharma"
+                class="w-full rounded-xl border border-white/15 bg-[#0B0F14] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-cyanGlow focus:outline-none" />
+            </div>
+
+            <div>
+              <label for="reg-email" class="block text-xs font-semibold text-slate-300 mb-1.5">Email Address</label>
+              <input type="email" id="reg-email" required placeholder="you@example.com"
+                class="w-full rounded-xl border border-white/15 bg-[#0B0F14] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-cyanGlow focus:outline-none" />
+            </div>
+
+            <div>
+              <label for="reg-phone" class="block text-xs font-semibold text-slate-300 mb-1.5">Phone Number</label>
+              <input type="tel" id="reg-phone" required placeholder="+91 98765 43210"
+                class="w-full rounded-xl border border-white/15 bg-[#0B0F14] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-cyanGlow focus:outline-none" />
+            </div>
+
+            <div>
+              <label for="reg-goal" class="block text-xs font-semibold text-slate-300 mb-1.5">Primary Goal</label>
+              <select id="reg-goal"
+                class="w-full rounded-xl border border-white/15 bg-[#0B0F14] px-3.5 py-2.5 text-sm text-white focus:border-cyanGlow focus:outline-none">
+                <option value="Weight Loss & Toning">Weight Loss &amp; Toning</option>
+                <option value="Muscle Gain & Strength">Muscle Gain &amp; Strength</option>
+                <option value="Athletic Performance">Athletic Performance</option>
+                <option value="Fitness Fashion Competition">Fitness Fashion Competition</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-col items-start justify-between gap-4 pt-2 sm:flex-row sm:items-center">
+            <p class="text-[11px] text-slate-400">
+              Your BMI (<span id="reg-inline-bmi" class="font-semibold text-white">22.5</span>) and body composition
+              metrics will be attached automatically.
+            </p>
+            <button type="submit"
+              class="btn-electric w-full sm:w-auto rounded-full px-8 py-3 text-sm font-bold inline-flex items-center justify-center gap-2">
+              Review Details
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </button>
+          </div>
+        </form>
+
+        <!-- Step 3: Review Details -->
+        <div id="bmi-register-review" class="mt-6 hidden space-y-5">
+          <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <!-- Personal Info Summary -->
+            <div class="rounded-2xl border border-white/10 bg-[#0B0F14]/80 p-5 space-y-3 text-xs">
+              <p class="font-display text-sm font-bold text-white">Personal Details</p>
+              <div class="flex items-center justify-between border-b border-white/5 pb-2">
+                <span class="text-slate-400">Full Name</span>
+                <span id="review-name" class="font-semibold text-white">—</span>
+              </div>
+              <div class="flex items-center justify-between border-b border-white/5 pb-2">
+                <span class="text-slate-400">Email Address</span>
+                <span id="review-email" class="font-semibold text-white">—</span>
+              </div>
+              <div class="flex items-center justify-between border-b border-white/5 pb-2">
+                <span class="text-slate-400">Phone Number</span>
+                <span id="review-phone" class="font-semibold text-white">—</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-slate-400">Primary Goal</span>
+                <span id="review-goal" class="font-bold text-cyanGlow">—</span>
+              </div>
+            </div>
+
+            <!-- Body Metrics Summary -->
+            <div class="rounded-2xl border border-white/10 bg-[#0B0F14]/80 p-5 space-y-3 text-xs">
+              <p class="font-display text-sm font-bold text-white">Body Metrics Baseline</p>
+              <div class="flex items-center justify-between border-b border-white/5 pb-2">
+                <span class="text-slate-400">BMI &amp; Status</span>
+                <span id="review-bmi" class="font-bold text-cyanGlow">—</span>
+              </div>
+              <div class="flex items-center justify-between border-b border-white/5 pb-2">
+                <span class="text-slate-400">Gender &amp; Age</span>
+                <span id="review-gender-age" class="font-semibold text-white">—</span>
+              </div>
+              <div class="flex items-center justify-between border-b border-white/5 pb-2">
+                <span class="text-slate-400">Height &amp; Weight</span>
+                <span id="review-height-weight" class="font-semibold text-white">—</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-slate-400">Est. Body Fat / BMR</span>
+                <span id="review-body-bmr" class="font-semibold text-white">—</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col-reverse items-center justify-between gap-3 pt-1 sm:flex-row">
+            <button type="button" onclick="backToRegisterEdit()"
+              class="w-full sm:w-auto rounded-full border border-white/15 bg-[#0B0F14]/80 px-6 py-3 text-xs font-semibold text-slate-200 hover:border-cyanGlow hover:text-cyanGlow transition">
+              ← Edit Details
+            </button>
+            <button type="button" onclick="confirmBMIRegistration()"
+              class="btn-electric w-full sm:w-auto rounded-full px-8 py-3 text-sm font-bold inline-flex items-center justify-center gap-2">
+              Confirm &amp; Submit
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Success Confirmation State -->
+        <div id="bmi-register-success"
+          class="mt-6 hidden rounded-2xl border border-emerald-400/35 bg-emerald-500/10 p-5 text-center sm:text-left">
+          <div class="flex flex-col items-center justify-between gap-4 sm:flex-row">
+            <div class="flex items-start gap-3">
+              <span
+                class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-400/20 text-emerald-400">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </span>
+              <div>
+                <h4 class="font-display text-base font-bold text-white">Registration Confirmed!</h4>
+                <p id="reg-success-message" class="mt-1 text-xs text-slate-300">
+                  Welcome to Aifitness! Your profile and BMI baseline have been saved.
+                </p>
+              </div>
+            </div>
+            <button type="button" onclick="resetBMIRegisterForm()"
+              class="shrink-0 rounded-full border border-white/15 bg-[#0B0F14]/80 px-4 py-2 text-xs font-semibold text-slate-200 hover:border-cyanGlow hover:text-cyanGlow transition">
+              Register Another
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1103,12 +1262,97 @@
         document.getElementById('report-ideal-weight').textContent = `${minIdeal} – ${maxIdeal} kg`;
         document.getElementById('report-bmr').textContent = `${bmr.toLocaleString()} kcal`;
 
+        const regSummary = document.getElementById('reg-bmi-summary');
+        const regInlineBmi = document.getElementById('reg-inline-bmi');
+        if (regSummary) regSummary.textContent = `BMI ${bmiRounded} • ${statusPill.textContent}`;
+        if (regInlineBmi) regInlineBmi.textContent = bmiRounded;
+
         if (notify) {
-          showToast('BMI Report Updated', `Your BMI is ${bmiRounded} (${statusPill.textContent}).`);
+          showToast('BMI Report Updated', `Your BMI is ${bmiRounded} (${statusPill.textContent}). Complete registration below.`);
+          const regCard = document.getElementById('bmi-register-card');
+          if (regCard) {
+            regCard.classList.remove('hidden');
+            regCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
         }
       } catch (err) {
         console.error('BMI calculation error:', err);
       }
+    }
+
+    function handleBMIRegisterReview(event) {
+      event.preventDefault();
+      const name = document.getElementById('reg-name').value.trim();
+      const email = document.getElementById('reg-email').value.trim();
+      const phone = document.getElementById('reg-phone').value.trim();
+      const goal = document.getElementById('reg-goal').value;
+
+      const bmi = document.getElementById('bmi-score-display').textContent;
+      const status = document.getElementById('bmi-status-pill').textContent;
+      const height = document.getElementById('bmi-height').value;
+      const weight = document.getElementById('bmi-weight').value;
+      const age = document.getElementById('bmi-age').value;
+      const bodyFat = document.getElementById('report-body-fat').textContent;
+      const bmr = document.getElementById('report-bmr').textContent;
+      const genderLabel = currentGender === 'male' ? 'Male' : 'Female';
+
+      document.getElementById('review-name').textContent = name;
+      document.getElementById('review-email').textContent = email;
+      document.getElementById('review-phone').textContent = phone;
+      document.getElementById('review-goal').textContent = goal;
+
+      document.getElementById('review-bmi').textContent = `${bmi} (${status})`;
+      document.getElementById('review-gender-age').textContent = `${genderLabel}, ${age} yrs`;
+      document.getElementById('review-height-weight').textContent = `${height} cm / ${weight} kg`;
+      document.getElementById('review-body-bmr').textContent = `${bodyFat} • ${bmr}`;
+
+      document.getElementById('reg-step-badge').textContent = 'Step 3 • Review Details';
+      document.getElementById('reg-step-title').textContent = 'Review Your Registration Details';
+      document.getElementById('reg-step-subtitle').textContent =
+        'Please verify your personal details and body metrics before submitting.';
+
+      document.getElementById('bmi-register-form').classList.add('hidden');
+      document.getElementById('bmi-register-review').classList.remove('hidden');
+    }
+
+    function backToRegisterEdit() {
+      document.getElementById('reg-step-badge').textContent = 'Step 2 • Quick Registration';
+      document.getElementById('reg-step-title').textContent = 'Register for Your Personalized AI Plan';
+      document.getElementById('reg-step-subtitle').textContent =
+        'Lock in your BMI baseline to receive your tailored workout, macro targets, or competition entry.';
+
+      document.getElementById('bmi-register-review').classList.add('hidden');
+      document.getElementById('bmi-register-form').classList.remove('hidden');
+    }
+
+    function confirmBMIRegistration() {
+      const name = document.getElementById('reg-name').value.trim();
+      const email = document.getElementById('reg-email').value.trim();
+      const goal = document.getElementById('reg-goal').value;
+      const bmi = document.getElementById('bmi-score-display').textContent;
+
+      document.getElementById('reg-step-badge').textContent = 'Completed • Registered';
+      document.getElementById('reg-step-title').textContent = 'You Are All Set!';
+      document.getElementById('reg-step-subtitle').textContent =
+        'Your Aifitness profile and BMI baseline have been successfully submitted.';
+
+      document.getElementById('bmi-register-review').classList.add('hidden');
+      document.getElementById('bmi-register-success').classList.remove('hidden');
+      document.getElementById('reg-success-message').textContent =
+        `Thanks, ${name}! Your ${goal} registration (BMI ${bmi}) has been recorded for ${email}.`;
+
+      showToast('Registration Complete', `Welcome ${name}! Your BMI (${bmi}) profile is registered.`);
+    }
+
+    function resetBMIRegisterForm() {
+      document.getElementById('bmi-register-form').reset();
+      document.getElementById('reg-step-badge').textContent = 'Step 2 • Quick Registration';
+      document.getElementById('reg-step-title').textContent = 'Register for Your Personalized AI Plan';
+      document.getElementById('reg-step-subtitle').textContent =
+        'Lock in your BMI baseline to receive your tailored workout, macro targets, or competition entry.';
+      document.getElementById('bmi-register-success').classList.add('hidden');
+      document.getElementById('bmi-register-review').classList.add('hidden');
+      document.getElementById('bmi-register-form').classList.remove('hidden');
     }
 
     // Competition Popup Modal Controls
@@ -1126,11 +1370,15 @@
 
     function handleCompetitionRegister() {
       closeCompetitionModal();
+      const goalSelect = document.getElementById('reg-goal');
+      if (goalSelect) {
+        goalSelect.value = 'Fitness Fashion Competition';
+      }
       const bmiSection = document.getElementById('bmi-calculator');
       if (bmiSection) {
         bmiSection.scrollIntoView({ behavior: 'smooth' });
       }
-      showToast('Competition Registration', 'Complete your quick BMI baseline below to start your entry.');
+      showToast('Competition Registration', 'Click "Check BMI" below to unlock the registration form.');
     }
 
     // Custom Toast Notification (No alert() used)
